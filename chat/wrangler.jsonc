@@ -1,7 +1,7 @@
 // Maia, chat de vendas do site (ver src/index.ts). Deploy: npx wrangler deploy (fora do GitHub Actions do site).
 // Chave da kie.ai: no Secrets Store da conta (default_secrets_store), compartilhável com outros Workers.
 {
-  "name": "maiaconnect-site",
+  "name": "maiaconnect",
   "account_id": "f1cd6a9d13cfcb2082837b06ddacfbe0",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-15",

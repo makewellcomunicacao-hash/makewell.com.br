@@ -31,7 +31,7 @@ node scripts/verify.mjs          # tem que terminar em "OK: nada se perdeu"
 Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do time (+55 82 99910-3246).
 - **Liga/desliga:** `const MAIA` em `src/layouts/Page.astro` (false = botão volta a ser o link direto do WhatsApp).
   Janela, balão de iniciativa (30s) e anti-robô no navegador: `src/components/ChatWidget.astro`
-- **Servidor:** Worker `maiaconnect-site` (até 27/11/2026 chamava `makewell-chat`; renomeado pelo painel) em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
+- **Servidor:** Worker `maiaconnect` (até 27/11/2026 chamava `makewell-chat`; renomeado pelo painel) em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
   parte do site: `cd chat && npx wrangler deploy` (o push na main NÃO publica o Worker). Checagem: `./node_modules/.bin/tsc --noEmit`
 - **Arquivos:** `chat/src/index.ts` (rota /chat, limites, gasto, Turnstile, encaminhamento), `chat/src/prompt.ts` (roteiro,
   preços e regras da Maia: mudar preço ou tom é aqui), `chat/src/leads.ts` (banco, aviso por e-mail e WhatsApp, painel),
