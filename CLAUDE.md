@@ -74,7 +74,11 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
 - **Subdomínio do chat:** `chat.makewell.agency/robots.txt` bloqueia tudo (não é para busca). A propriedade do .agency no Search Console
   é de domínio e inclui o subdomínio
 - **Relatório "Páginas":** são normais os grupos de redirecionamento (cascas, http/www), robots.txt (spam `?r=` herdado do WordPress
-  e `/docs/`), noindex e 404. Indexadas caindo, ou 403 em páginas reais, é alerta (de 23/10 a 07/11/2026 o CDN da HostGator barrou o Google)
+  e `/docs/`), noindex e 404. Indexadas caindo, ou 403 em páginas reais, é alerta
+- **Nunca bloquear "Treinamento" de IA na Cloudflare** (Segurança → Configurações → Políticas de acesso de rastreador de IA e agente). A regra
+  "Block AI training crawlers" barrava o próprio Googlebot (e o Bing) com 403 no makewell.com.br: o site chegou a 0 páginas indexadas em
+  nov/2026. Desligada em 27/11/2026. Um curl com o nome do Googlebot e o "Testar URL publicado" passam mesmo com o bloqueio ativo; a prova
+  é a coluna "Último rastreamento" do grupo 403 no Search Console e Segurança → Eventos na Cloudflare (IPs 66.249.x = Google)
 
 ## Segurança (manutenção)
 - **Cabeçalhos (painel da Cloudflare, 14/11/2026):** regra "Cabeçalhos de segurança" (Regras → Modificação do cabeçalho de resposta)
