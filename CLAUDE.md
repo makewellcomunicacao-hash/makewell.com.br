@@ -31,7 +31,7 @@ node scripts/verify.mjs          # tem que terminar em "OK: nada se perdeu"
 Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do time (+55 82 99910-3246).
 - **Liga/desliga:** `const MAIA` em `src/layouts/Page.astro` (false = botão volta a ser o link direto do WhatsApp).
   Janela, balão de iniciativa (30s) e anti-robô no navegador: `src/components/ChatWidget.astro`
-- **Servidor:** Worker `makewell-chat` em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
+- **Servidor:** Worker `maiaconnect-site` (até 27/11/2026 chamava `makewell-chat`; renomeado pelo painel) em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
   parte do site: `cd chat && npx wrangler deploy` (o push na main NÃO publica o Worker). Checagem: `./node_modules/.bin/tsc --noEmit`
 - **Arquivos:** `chat/src/index.ts` (rota /chat, limites, gasto, Turnstile, encaminhamento), `chat/src/prompt.ts` (roteiro,
   preços e regras da Maia: mudar preço ou tom é aqui), `chat/src/leads.ts` (banco, aviso por e-mail e WhatsApp, painel),
@@ -47,7 +47,7 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   Medido: Opus 1ª palavra ~4 a 6 s (Haiku ~1 s). `STRATEGY_MODEL` = "" desliga. Log `[maia] estrategia →`
 - **Idioma:** a Maia responde na língua de quem escreve; os textos fixos (erro, fim, saudação do WhatsApp) seguem o palpite de
   `chat/src/lang.ts` pela 1ª mensagem (sem sinal claro, o idioma do site)
-- **Dados:** conversa no KV `CHAT` por 90 dias; lead (resumo + avaliação quente/morno/frio) no D1 `makewell-leads` por 2 anos
+- **Dados:** conversa no KV `makewell-site-chat-conversas` (binding `CHAT`) por 90 dias; lead (resumo + avaliação quente/morno/frio) no D1 `makewell-leads` por 2 anos
   (limpeza diária às 6h UTC). O visitante leva ao WhatsApp só a saudação e "Ref. XXXXXXXX"; o resumo vai só para o time
 - **Painel:** chat.makewell.agency/leads (filtros, conversa completa, planilha), atrás do Cloudflare Access (política
   "Equipe Makewell", login por código no e-mail); o Worker também confere o token do Access (`ACCESS_TEAM`, `ACCESS_AUD`)
