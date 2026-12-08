@@ -75,8 +75,9 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   verificação que se cola no painel é a variável `META_HOOK_VERIFY`. Não grava nada nem registra o texto de mensagens recebidas. Um app da Meta tem um
   único endereço de retorno: antes de cadastrar em outro app, conferir se o campo está vazio. Trocou de app? Trocar o segredo.
   Estado em 08/12/2026: a rota está publicada mas **não está cadastrada em nenhum app da Meta** (fica de prontidão). O app da Maia Connect tem o retorno
-  próprio do produto e usa o número de teste dele: nunca cadastrar esta rota nesse app nem desviar esse número. O segredo guardado hoje é o do app da
-  Maia Connect e está sem uso; se o aviso vier a sair pelo app "Makewell Marketing Inteligente", trocar o segredo pela chave dele e cadastrar o retorno lá.
+  próprio do produto e usa o número de teste dele: nunca cadastrar esta rota nesse app nem desviar esse número. O segredo foi apagado do cofre e o binding
+  desligado em `chat/wrangler.jsonc` em 08/12/2026 (sem ele a rota recusa todo POST com 401). Para usar: criar `MAKEWELL_SITE_META_APP_SECRET` com a chave do
+  app que vai enviar (ex.: "Makewell Marketing Inteligente"), religar o binding, publicar o Worker e cadastrar o retorno nesse app.
   Este repositório é público: não escrever aqui telefone pessoal, nome de pessoas nem nada além de IDs que não são segredo
 - **Anti-robô:** Turnstile "Chat Maia" rodando em chat.makewell.agency/verify (iframe na janela). `TURNSTILE_ENFORCE`:
   "0" só registra, qualquer outro valor bloqueia conversa nova sem token válido

@@ -15,8 +15,8 @@
   "secrets_store_secrets": [
     { "binding": "KIE_API_KEY", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "KIE_API_KEY" },
     { "binding": "META_WA_TOKEN", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "META_WA_TOKEN" },
-    // segredo do app da Meta: confere a assinatura do retorno em /wa-hook (ver leads.ts)
-    { "binding": "META_APP_SECRET", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "MAKEWELL_SITE_META_APP_SECRET" },
+    // /wa-hook (ver leads.ts) precisa do segredo do app da Meta: criar MAKEWELL_SITE_META_APP_SECRET no cofre e religar o binding META_APP_SECRET aqui.
+    // Sem o binding a rota recusa todo POST (401).
     { "binding": "TURNSTILE_SECRET", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "TURNSTILE_SECRET" },
     { "binding": "ANTHROPIC_API_KEY", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "ANTHROPIC_API_KEY" }
   ],
