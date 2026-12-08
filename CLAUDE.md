@@ -56,11 +56,11 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
 - **Avisos:** e-mail para `NOTIFY_TO` (Email Routing do makewell.agency) e WhatsApp (modelo `novo_lead_site` da Meta, número
   `META_PHONE_ID`, destinos em `NOTIFY_WA`). Só avisa conversa com 2+ mensagens e nome/empresa; teto de 40 avisos/dia
   Estado em 08/12/2026: o e-mail chega na caixa de entrada; o WhatsApp NÃO chega. O modelo está ativo na conta de teste da BM da Maia Connect
-  (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega em nenhum aparelho: nem no 82 99910-3246 nem no (11) 95830-9736,
+  (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega em nenhum aparelho: nem no 82 99910-3246 nem num celular particular de São Paulo,
   nem com o `hello_world` do painel, nem depois de o aparelho mandar "oi". **Causa (retorno da Meta lido em 08/12/2026): erro 130497, "Business account is
   restricted from messaging users in this country"**: a conta de teste não pode enviar para números do Brasil. O mesmo erro saiu no número de teste do app novo
   "Makewell Marketing Inteligente" da BM Makewell (+1 555 185 3780, id `1536873849504827`, conta `1835864597631562`, app `1487199380181671`), então número de teste não serve
-  para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. **Decisão do Ismael em 08/12/2026: o caminho é a coexistência** (o 82 99910-3246 segue no aplicativo WhatsApp Business e também envia pela API; os avisos
+  para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. **Decisão de 08/12/2026: o caminho é a coexistência** (o 82 99910-3246 segue no aplicativo WhatsApp Business e também envia pela API; os avisos
   vão para os celulares particulares do time, porque um número não envia para ele mesmo). A coexistência só se ativa pelo cadastro de um provedor de tecnologia
   (a Kommo fazia isso; a Maia Connect está montando o dela). Ordem combinada: primeiro terminar a Maia Connect, depois conectar o 3246 por ela; até lá
   o aviso segue só por e-mail e nada mais se mexe aqui. NUNCA cadastrar o 3246 na API pelo caminho comum ("Adicionar número"/"Registrar"): isso o tira do
@@ -69,10 +69,12 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
 - **Retorno da Meta (diagnóstico do aviso por WhatsApp):** `chat.makewell.agency/wa-hook` (`waHook` em `chat/src/leads.ts`) recebe o webhook do
   app da Meta e só registra no log o status de cada aviso: `[leads] whatsapp status <id> <final do número> <sent|delivered|read|failed> <erro>`.
   Só aceita corpo assinado pela Meta (segredo do app no Secrets Store como `MAKEWELL_SITE_META_APP_SECRET`, binding `META_APP_SECRET`); o texto de
-  verificação que se cola no painel é a variável `META_HOOK_VERIFY`. Não grava nada nem lê o texto de mensagens recebidas. Um app da Meta tem um
+  verificação que se cola no painel é a variável `META_HOOK_VERIFY`. Não grava nada nem registra o texto de mensagens recebidas. Um app da Meta tem um
   único endereço de retorno: antes de cadastrar em outro app, conferir se o campo está vazio. Trocou de app? Trocar o segredo.
-  Em 08/12/2026 o segredo é o do app da Maia Connect (decisão do Ismael: "pode ser da maiaconnect, depois transferimos"); na migração para a BM
-  Makewell, atualizar o segredo com a chave do app novo e recadastrar o retorno lá
+  Estado em 08/12/2026: a rota está publicada mas **não está cadastrada em nenhum app da Meta** (fica de prontidão). O app da Maia Connect tem o retorno
+  próprio do produto e usa o número de teste dele: nunca cadastrar esta rota nesse app nem desviar esse número. O segredo guardado hoje é o do app da
+  Maia Connect e está sem uso; se o aviso vier a sair pelo app "Makewell Marketing Inteligente", trocar o segredo pela chave dele e cadastrar o retorno lá.
+  Este repositório é público: não escrever aqui telefone pessoal, nome de pessoas nem nada além de IDs que não são segredo
 - **Anti-robô:** Turnstile "Chat Maia" rodando em chat.makewell.agency/verify (iframe na janela). `TURNSTILE_ENFORCE`:
   "0" só registra, qualquer outro valor bloqueia conversa nova sem token válido
 - **Segredos (Secrets Store, nunca no código nem no chat):** `ANTHROPIC_API_KEY`, `KIE_API_KEY` (reserva), `META_WA_TOKEN`, `TURNSTILE_SECRET`. Trocar:
