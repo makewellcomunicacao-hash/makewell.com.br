@@ -56,9 +56,9 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
 - **Avisos:** e-mail para `NOTIFY_TO` (Email Routing do makewell.agency) e WhatsApp (modelo `novo_lead_site` da Meta, número
   `META_PHONE_ID`, destinos em `NOTIFY_WA`). Só avisa conversa com 2+ mensagens e nome/empresa; teto de 40 avisos/dia
   Estado em 08/12/2026: o e-mail chega na caixa de entrada; o WhatsApp NÃO chega. O modelo está ativo na conta de teste da BM da Maia Connect
-  (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega no 82 99910-3246, nem com o `hello_world`
-  do painel. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente (o 99910-3246 é o destino e está ligado a uma
-  plataforma parceira), recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
+  (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega em nenhum aparelho: nem no 82 99910-3246 nem no (11) 95830-9736,
+  nem com o `hello_world` do painel, nem depois de o aparelho mandar "oi". O defeito é do número de teste, não do destino nem do chat. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
+  aplicativo; a Kommo, que estava ligada ao 99910-3246, foi removida em 08/12/2026) e forma de pagamento na conta, recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
 - **Anti-robô:** Turnstile "Chat Maia" rodando em chat.makewell.agency/verify (iframe na janela). `TURNSTILE_ENFORCE`:
   "0" só registra, qualquer outro valor bloqueia conversa nova sem token válido
 - **Segredos (Secrets Store, nunca no código nem no chat):** `ANTHROPIC_API_KEY`, `KIE_API_KEY` (reserva), `META_WA_TOKEN`, `TURNSTILE_SECRET`. Trocar:
