@@ -59,7 +59,7 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega em nenhum aparelho: nem no 82 99910-3246 nem no (11) 95830-9736,
   nem com o `hello_world` do painel, nem depois de o aparelho mandar "oi". **Causa (retorno da Meta lido em 08/12/2026): erro 130497, "Business account is
   restricted from messaging users in this country"**: a conta de teste não pode enviar para números do Brasil. O mesmo erro saiu no número de teste do app novo
-  "Makewell Site Avisos" da BM Makewell (+1 555 185 3780, id `1536873849504827`, conta `1835864597631562`, app `1487199380181671`), então número de teste não serve
+  "Makewell Marketing Inteligente" da BM Makewell (+1 555 185 3780, id `1536873849504827`, conta `1835864597631562`, app `1487199380181671`), então número de teste não serve
   para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
   aplicativo; a Kommo, que estava ligada ao 99910-3246, foi removida em 08/12/2026) e forma de pagamento na conta, recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
 - **Retorno da Meta (diagnóstico do aviso por WhatsApp):** `chat.makewell.agency/wa-hook` (`waHook` em `chat/src/leads.ts`) recebe o webhook do
