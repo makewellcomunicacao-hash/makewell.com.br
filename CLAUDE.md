@@ -60,7 +60,10 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   nem com o `hello_world` do painel, nem depois de o aparelho mandar "oi". **Causa (retorno da Meta lido em 08/12/2026): erro 130497, "Business account is
   restricted from messaging users in this country"**: a conta de teste não pode enviar para números do Brasil. O mesmo erro saiu no número de teste do app novo
   "Makewell Marketing Inteligente" da BM Makewell (+1 555 185 3780, id `1536873849504827`, conta `1835864597631562`, app `1487199380181671`), então número de teste não serve
-  para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
+  para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. **Decisão do Ismael em 08/12/2026: o caminho é a coexistência** (o 82 99910-3246 segue no aplicativo WhatsApp Business e também envia pela API; os avisos
+  vão para os celulares particulares do time, porque um número não envia para ele mesmo). A coexistência só se ativa pelo cadastro de um provedor de tecnologia
+  (a Kommo fazia isso; a Maia Connect está montando o dela). NUNCA cadastrar o 3246 na API pelo caminho comum ("Adicionar número"/"Registrar"): isso o tira do
+  aplicativo. Plano anterior, que fica como alternativa: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
   aplicativo; a Kommo, que estava ligada ao 99910-3246, foi removida em 08/12/2026) e forma de pagamento na conta, recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
 - **Retorno da Meta (diagnóstico do aviso por WhatsApp):** `chat.makewell.agency/wa-hook` (`waHook` em `chat/src/leads.ts`) recebe o webhook do
   app da Meta e só registra no log o status de cada aviso: `[leads] whatsapp status <id> <final do número> <sent|delivered|read|failed> <erro>`.
