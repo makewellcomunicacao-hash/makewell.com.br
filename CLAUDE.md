@@ -62,7 +62,8 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   "Makewell Marketing Inteligente" da BM Makewell (+1 555 185 3780, id `1536873849504827`, conta `1835864597631562`, app `1487199380181671`), então número de teste não serve
   para este aviso, de nenhum app. O defeito não é do destino, do modelo nem do chat. **Decisão do Ismael em 08/12/2026: o caminho é a coexistência** (o 82 99910-3246 segue no aplicativo WhatsApp Business e também envia pela API; os avisos
   vão para os celulares particulares do time, porque um número não envia para ele mesmo). A coexistência só se ativa pelo cadastro de um provedor de tecnologia
-  (a Kommo fazia isso; a Maia Connect está montando o dela). NUNCA cadastrar o 3246 na API pelo caminho comum ("Adicionar número"/"Registrar"): isso o tira do
+  (a Kommo fazia isso; a Maia Connect está montando o dela). Ordem combinada: primeiro terminar a Maia Connect, depois conectar o 3246 por ela; até lá
+  o aviso segue só por e-mail e nada mais se mexe aqui. NUNCA cadastrar o 3246 na API pelo caminho comum ("Adicionar número"/"Registrar"): isso o tira do
   aplicativo. Plano anterior, que fica como alternativa: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
   aplicativo; a Kommo, que estava ligada ao 99910-3246, foi removida em 08/12/2026) e forma de pagamento na conta, recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
 - **Retorno da Meta (diagnóstico do aviso por WhatsApp):** `chat.makewell.agency/wa-hook` (`waHook` em `chat/src/leads.ts`) recebe o webhook do
