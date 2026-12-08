@@ -55,6 +55,10 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   "Equipe Makewell", login por código no e-mail); o Worker também confere o token do Access (`ACCESS_TEAM`, `ACCESS_AUD`)
 - **Avisos:** e-mail para `NOTIFY_TO` (Email Routing do makewell.agency) e WhatsApp (modelo `novo_lead_site` da Meta, número
   `META_PHONE_ID`, destinos em `NOTIFY_WA`). Só avisa conversa com 2+ mensagens e nome/empresa; teto de 40 avisos/dia
+  Estado em 08/12/2026: o e-mail chega na caixa de entrada; o WhatsApp NÃO chega. O modelo está ativo na conta de teste da BM da Maia Connect
+  (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega no 82 99910-3246, nem com o `hello_world`
+  do painel. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente (o 99910-3246 é o destino e está ligado a uma
+  plataforma parceira), recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
 - **Anti-robô:** Turnstile "Chat Maia" rodando em chat.makewell.agency/verify (iframe na janela). `TURNSTILE_ENFORCE`:
   "0" só registra, qualquer outro valor bloqueia conversa nova sem token válido
 - **Segredos (Secrets Store, nunca no código nem no chat):** `ANTHROPIC_API_KEY`, `KIE_API_KEY` (reserva), `META_WA_TOKEN`, `TURNSTILE_SECRET`. Trocar:
