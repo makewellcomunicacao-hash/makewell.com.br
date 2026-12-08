@@ -10,7 +10,8 @@ Site institucional da **Makewell Comunicação** — agência de marketing digit
 - **Deploy:** push na `main` → GitHub Actions (`.github/workflows/deploy.yml`): `dist/br` vai para o GitHub Pages
   deste repositório e `dist/agency` é enviado à `main` do repositório `makewell-agency` (deploy key `AGENCY_DEPLOY_KEY`)
 - **Sem dependências externas no site** (exceto GTM e Meta Pixel, só após consentimento LGPD/GDPR; o chat fala com
-  chat.makewell.agency e carrega o Turnstile só quando o visitante abre a janela)
+  chat.makewell.agency e carrega o Turnstile só quando o visitante abre a janela; e o Web Analytics da Cloudflare, sem cookies,
+  que a própria Cloudflare injeta na borda e está citado nas 4 políticas)
 
 ## Estrutura
 - `src/views/<página>.astro` + `src/content/<página>.ts`: layout e textos de cada página nos 4 idiomas
@@ -94,9 +95,9 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   `p=none`); o `sp=none` deixa de fora os subdomínios, que são de outros projetos (`reports.`, `trip.`). No relatório (Cloudflare → E-mail → DMARC
   Management) os envios pela Amazon SES passavam 100% por DKIM; "SPF alinhado 0%" é normal na SES. Só subir para `reject` depois de ver o aviso de
   lead do chat (enviado pela Cloudflare) aprovado no relatório
-- **Web Analytics da Cloudflare:** em 08/12/2026 a Cloudflare injetava `static.cloudflareinsights.com/beacon.min.js` no makewell.com.br para navegadores
-  (no .agency não; um curl simples não mostra). Carrega sem consentimento e não está nas políticas: ou desliga no painel (Analytics e logs → Web
-  Analytics) ou cita nas 4 políticas
+- **Web Analytics da Cloudflare:** a Cloudflare injeta `static.cloudflareinsights.com/beacon.min.js` no makewell.com.br para navegadores (no
+  .agency está em "Configuração automática", mas sem injeção vista em 08/12/2026; um curl simples não mostra). Decisão de 08/12/2026: manter. Está
+  citado nas 4 políticas (seções 3 a 8: dados, base legal, cookies, fornecedores, transferência e prazo de 6 meses), com base em legítimo interesse. Se desligar no painel, tirar das políticas
 - **Criptografia e computação quântica (08/12/2026):** a troca de chaves dos 3 hosts já é pós-quântica (X25519MLKEM768). O certificado é ECDSA P-256,
   emitido pela Cloudflare; a alternativa seria RSA, quebrável do mesmo jeito. No código não há P-256 (o `/leads` confere RS256 do Access; a chave
   de deploy é Ed25519). Conferir: `openssl s_client -connect makewell.com.br:443 -servername makewell.com.br`
