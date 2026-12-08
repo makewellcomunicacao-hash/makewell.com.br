@@ -90,9 +90,10 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
 - Queixa de travada só no navegador do dia a dia: comparar com aba anônima (extensões e muitas abas pesam num Mac de 8 GB)
 
 ## Segurança (manutenção)
-- **E-mail (DMARC, visto em 08/12/2026):** makewell.com.br em `p=reject` (não mexer, nem no SPF). makewell.agency em `p=none`, por isso o BIMI dele não
-  vale; para apertar, `p=quarantine; sp=none` (o `sp=none` protege o reports.makewell.agency, que é do MakeReports e não tem DMARC próprio),
-  depois de conferir os relatórios em Cloudflare → E-mail → DMARC Management
+- **E-mail (DMARC):** makewell.com.br em `p=reject` (não mexer, nem no SPF). makewell.agency em `p=quarantine; sp=none` desde 08/12/2026 (antes
+  `p=none`); o `sp=none` deixa de fora os subdomínios, que são de outros projetos (`reports.`, `trip.`). No relatório (Cloudflare → E-mail → DMARC
+  Management) os envios pela Amazon SES passavam 100% por DKIM; "SPF alinhado 0%" é normal na SES. Só subir para `reject` depois de ver o aviso de
+  lead do chat (enviado pela Cloudflare) aprovado no relatório
 - **Web Analytics da Cloudflare:** em 08/12/2026 a Cloudflare injetava `static.cloudflareinsights.com/beacon.min.js` no makewell.com.br para navegadores
   (no .agency não; um curl simples não mostra). Carrega sem consentimento e não está nas políticas: ou desliga no painel (Analytics e logs → Web
   Analytics) ou cita nas 4 políticas
