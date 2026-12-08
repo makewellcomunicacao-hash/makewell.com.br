@@ -15,6 +15,8 @@
   "secrets_store_secrets": [
     { "binding": "KIE_API_KEY", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "KIE_API_KEY" },
     { "binding": "META_WA_TOKEN", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "META_WA_TOKEN" },
+    // segredo do app da Meta: confere a assinatura do retorno em /wa-hook (ver leads.ts)
+    { "binding": "META_APP_SECRET", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "MAKEWELL_SITE_META_APP_SECRET" },
     { "binding": "TURNSTILE_SECRET", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "TURNSTILE_SECRET" },
     { "binding": "ANTHROPIC_API_KEY", "store_id": "20d5e4dd865a460e85d9c002af65c49f", "secret_name": "ANTHROPIC_API_KEY" }
   ],
@@ -39,6 +41,8 @@
     // aviso no WhatsApp (ver leads.ts): id do número de teste do app da Maia Connect e os celulares que recebem
     "META_PHONE_ID": "1444518962067713",
     "NOTIFY_WA": "5582999103246",
+    // texto de verificação que se cola no painel da Meta ao cadastrar https://chat.makewell.agency/wa-hook (não é segredo: a proteção é a assinatura)
+    "META_HOOK_VERIFY": "eb7f08b07804466938d64232caeb82e0",
     // preenchidos depois de criar a aplicação no Cloudflare Access (até lá o painel responde 403)
     "ACCESS_TEAM": "old-wave-6221.cloudflareaccess.com",
     "ACCESS_AUD": "bfd617003e70ec690a4a6586fa8e6fabb2af20f437016f6a25a06da2d77f48c3",

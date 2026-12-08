@@ -59,6 +59,11 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   (remetente +1 555 675 1191, grátis até ~31/01/2027) e a Meta responde `accepted`, mas não entrega em nenhum aparelho: nem no 82 99910-3246 nem no (11) 95830-9736,
   nem com o `hello_world` do painel, nem depois de o aparelho mandar "oi". O defeito é do número de teste, não do destino nem do chat. Plano: migrar para a BM Makewell Comunicação com um segundo número remetente dedicado (chip novo; o 99910-3246 é o destino e o (11) está em uso no
   aplicativo; a Kommo, que estava ligada ao 99910-3246, foi removida em 08/12/2026) e forma de pagamento na conta, recriar o modelo lá, trocar `META_WA_TOKEN` e `META_PHONE_ID`
+- **Retorno da Meta (diagnóstico do aviso por WhatsApp):** `chat.makewell.agency/wa-hook` (`waHook` em `chat/src/leads.ts`) recebe o webhook do
+  app da Meta e só registra no log o status de cada aviso: `[leads] whatsapp status <id> <final do número> <sent|delivered|read|failed> <erro>`.
+  Só aceita corpo assinado pela Meta (segredo do app no Secrets Store como `MAKEWELL_SITE_META_APP_SECRET`, binding `META_APP_SECRET`); o texto de
+  verificação que se cola no painel é a variável `META_HOOK_VERIFY`. Não grava nada nem lê o texto de mensagens recebidas. Um app da Meta tem um
+  único endereço de retorno: antes de cadastrar em outro app, conferir se o campo está vazio. Trocou de app? Trocar o segredo
 - **Anti-robô:** Turnstile "Chat Maia" rodando em chat.makewell.agency/verify (iframe na janela). `TURNSTILE_ENFORCE`:
   "0" só registra, qualquer outro valor bloqueia conversa nova sem token válido
 - **Segredos (Secrets Store, nunca no código nem no chat):** `ANTHROPIC_API_KEY`, `KIE_API_KEY` (reserva), `META_WA_TOKEN`, `TURNSTILE_SECRET`. Trocar:

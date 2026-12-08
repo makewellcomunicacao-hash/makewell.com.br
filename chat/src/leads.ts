@@ -13,6 +13,8 @@ export type LeadEnv = {
   // aviso no WhatsApp pela API oficial (número do app da Maia Connect na Meta, modelo "novo_lead_site" aprovado);
   // sem token, id do número ou destinatários, não envia
   META_WA_TOKEN?: { get(): Promise<string> };
+  META_APP_SECRET?: { get(): Promise<string> };
+  META_HOOK_VERIFY?: string;
   META_PHONE_ID: string;
   NOTIFY_WA: string; // celulares que recebem, separados por vírgula, só dígitos com DDI (ex.: 5582999999999)
   ACCESS_TEAM: string; // ex.: makewell.cloudflareaccess.com
@@ -105,6 +107,48 @@ async function notifyWhatsApp(env: LeadEnv, r: { ref: string; lead: Lead }, av: 
     const out = (await res.text()).slice(0, 300);
     if (!res.ok) console.error('[leads] whatsapp', n.slice(-4), res.status, out); else console.log('[leads] whatsapp ok', n.slice(-4), out);
   }
+}
+
+// Retorno da Meta (/wa-hook): só registra no log o status de cada aviso (sent, delivered, read, failed + erro).
+// Aceita apenas corpo assinado pela Meta (X-Hub-Signature-256, HMAC-SHA256 com o segredo do app); nada é gravado
+// e o texto de mensagens recebidas não é registrado.
+export async function waHook(req: Request, env: LeadEnv): Promise<Response> {
+  const url = new URL(req.url);
+  if (req.method === 'GET') {
+    const ok = !!env.META_HOOK_VERIFY && url.searchParams.get('hub.mode') === 'subscribe' && url.searchParams.get('hub.verify_token') === env.META_HOOK_VERIFY;
+    return ok ? new Response(url.searchParams.get('hub.challenge') ?? '', { headers: { 'content-type': 'text/plain' } }) : new Response('forbidden', { status: 403 });
+  }
+  if (req.method !== 'POST') return new Response('not found', { status: 404 });
+  const sig = /^sha256=([0-9a-f]{64})$/.exec(req.headers.get('x-hub-signature-256') ?? '')?.[1];
+  if (!env.META_APP_SECRET || !sig) return new Response('unauthorized', { status: 401 });
+  // teto antes de ler o corpo (a Meta sempre manda Content-Length; ausente ou acima de 1 MB é recusado)
+  if (!(Number(req.headers.get('content-length')) <= 1_048_576)) return new Response('too large', { status: 413 });
+  const raw = await req.arrayBuffer();
+  if (raw.byteLength > 1_048_576) return new Response('too large', { status: 413 });
+  let key: CryptoKey;
+  try {
+    key = await crypto.subtle.importKey('raw', new TextEncoder().encode(await env.META_APP_SECRET.get()), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  } catch (e) { console.error('[leads] whatsapp retorno: segredo do app indisponível', String(e)); return new Response('unavailable', { status: 503 }); }
+  const mac = Uint8Array.from(sig.match(/../g)!, (h) => parseInt(h, 16));
+  if (!(await crypto.subtle.verify('HMAC', key, mac, raw))) return new Response('unauthorized', { status: 401 });
+  try {
+    type St = { id?: string; recipient_id?: string; status?: string; errors?: unknown } | null;
+    const body = JSON.parse(new TextDecoder().decode(raw)) as { entry?: { changes?: { value?: { statuses?: St[]; errors?: unknown } }[] }[] };
+    const arr = <T,>(x: T[] | undefined) => (Array.isArray(x) ? x : []);
+    const vals = arr(body?.entry).flatMap((e) => arr(e?.changes)).map((c) => c?.value).filter(Boolean);
+    let n = 0;
+    for (const v of vals) {
+      // erro no nível da conta/número, sem status de mensagem
+      if (v!.errors) { n++; console.log('[leads] whatsapp erro', JSON.stringify(v!.errors).slice(0, 600)); }
+      for (const s of arr(v!.statuses)) {
+        if (!s) continue;
+        n++;
+        console.log('[leads] whatsapp status', String(s.id ?? '').slice(-12), String(s.recipient_id ?? '').slice(-4), String(s.status), s.errors ? JSON.stringify(s.errors).slice(0, 600) : '');
+      }
+    }
+    if (!n) console.log('[leads] whatsapp retorno sem status');
+  } catch { console.error('[leads] whatsapp retorno ilegível'); }
+  return new Response('ok');
 }
 
 // Token do Cloudflare Access: assinatura RS256 pelas chaves públicas do time, "aud" da aplicação, emissor e validade

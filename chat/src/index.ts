@@ -7,7 +7,7 @@
 // Proteções: origem permitida, limite por IP e limite global por minuto (este último deixa o gasto máximo previsível,
 // já que o contador diário no KV não é atômico), teto de gasto diário, tamanho da mensagem e turnos por conversa.
 import { SYSTEM } from './prompt';
-import { panel, purge, saveLead, type LeadEnv } from './leads';
+import { panel, purge, saveLead, waHook, type LeadEnv } from './leads';
 import { guessLang } from './lang';
 
 type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
@@ -251,6 +251,7 @@ export default {
       return env.ALLOWED_ORIGINS.split(',').map((s) => s.trim()).includes(parent) ? verifyPage(env.TURNSTILE_SITEKEY, parent) : new Response('forbidden', { status: 403 });
     }
     if (url.pathname === '/leads' || url.pathname.startsWith('/leads/')) return panel(req, env);
+    if (url.pathname === '/wa-hook') return waHook(req, env);
     if (url.pathname !== '/chat' || req.method !== 'POST') return new Response('not found', { status: 404 });
     if (!origin) return new Response('forbidden', { status: 403 });
 
