@@ -19,7 +19,7 @@ Site institucional da **Makewell Comunicação** — agência de marketing digit
 - `src/legacy/<site>/<rota>.json`: **fonte do `<head>` de SEO de cada página** (title, metas, canonical, hreflang,
   JSON-LD) e do bloco de consentimento. Mudança de SEO = editar esse JSON
 - `public-br/`, `public-agency/`: arquivos copiados como estão (imagens, ícones, robots, sitemap, CNAME, cascas de redirect)
-- `scripts/verify.mjs`: prova que nenhuma URL, SEO ou frase sumiu em relação ao site anterior; `scripts/qa.mjs`: QA no celular
+- `scripts/verify.mjs`: prova que nenhuma URL, SEO ou frase sumiu em relação ao site anterior; `scripts/qa.mjs`: QA no celular; `scripts/scroll-trace.mjs`: medição da rolagem
 
 ## Comandos
 ```bash
@@ -31,7 +31,8 @@ node scripts/verify.mjs          # tem que terminar em "OK: nada se perdeu"
 Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do time (+55 82 99910-3246).
 - **Liga/desliga:** `const MAIA` em `src/layouts/Page.astro` (false = botão volta a ser o link direto do WhatsApp).
   Janela, balão de iniciativa (30s) e anti-robô no navegador: `src/components/ChatWidget.astro`
-- **Servidor:** Worker `maiaconnect` (até 27/11/2026 chamava `makewell-chat`; renomeado pelo painel) em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
+- **Servidor:** Worker `maiaconnect` (até 27/11/2026 chamava `makewell-chat`; renomeado pelo painel; o produto Maia Connect fica em outra conta
+  Cloudflare, o nome aqui só indica que a Maia está no site) em `chat/` (chat.makewell.agency), conta Cloudflare "Makewell Agency". Publica à
   parte do site: `cd chat && npx wrangler deploy` (o push na main NÃO publica o Worker). Checagem: `./node_modules/.bin/tsc --noEmit`
 - **Arquivos:** `chat/src/index.ts` (rota /chat, limites, gasto, Turnstile, encaminhamento), `chat/src/prompt.ts` (roteiro,
   preços e regras da Maia: mudar preço ou tom é aqui), `chat/src/leads.ts` (banco, aviso por e-mail e WhatsApp, painel),
@@ -80,7 +81,24 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   nov/2026. Desligada em 27/11/2026. Um curl com o nome do Googlebot e o "Testar URL publicado" passam mesmo com o bloqueio ativo; a prova
   é a coluna "Último rastreamento" do grupo 403 no Search Console e Segurança → Eventos na Cloudflare (IPs 66.249.x = Google)
 
+## Rolagem e fluidez (manutenção)
+- **Medir antes de mexer:** `HEADFUL=1 node scripts/scroll-trace.mjs https://makewell.com.br/` (abre um Chrome visível por alguns segundos). Em
+  08/12/2026, no site ao vivo e rolando logo após abrir: 60 fps, nenhuma parada ≥ 0,1 s (pior 0,056 s), ~10% de quadros perdidos
+- **Sem janela (headless) não vale como prova:** já mostrou uma parada falsa de 0,9 s que é do próprio Chrome de teste, não do site
+- **Nunca publicar "correção" de rolagem sem antes/depois medido** (3+ rodadas de cada lado). Já foram duas tentativas por palpite. O `reveal()` do
+  `src/layouts/Page.astro` intercala leitura e escrita, mas custa poucos ms e não explica travada
+- Queixa de travada só no navegador do dia a dia: comparar com aba anônima (extensões e muitas abas pesam num Mac de 8 GB)
+
 ## Segurança (manutenção)
+- **E-mail (DMARC, visto em 08/12/2026):** makewell.com.br em `p=reject` (não mexer, nem no SPF). makewell.agency em `p=none`, por isso o BIMI dele não
+  vale; para apertar, `p=quarantine; sp=none` (o `sp=none` protege o reports.makewell.agency, que é do MakeReports e não tem DMARC próprio),
+  depois de conferir os relatórios em Cloudflare → E-mail → DMARC Management
+- **Web Analytics da Cloudflare:** em 08/12/2026 a Cloudflare injetava `static.cloudflareinsights.com/beacon.min.js` no makewell.com.br para navegadores
+  (no .agency não; um curl simples não mostra). Carrega sem consentimento e não está nas políticas: ou desliga no painel (Analytics e logs → Web
+  Analytics) ou cita nas 4 políticas
+- **Criptografia e computação quântica (08/12/2026):** a troca de chaves dos 3 hosts já é pós-quântica (X25519MLKEM768). O certificado é ECDSA P-256,
+  emitido pela Cloudflare; a alternativa seria RSA, quebrável do mesmo jeito. No código não há P-256 (o `/leads` confere RS256 do Access; a chave
+  de deploy é Ed25519). Conferir: `openssl s_client -connect makewell.com.br:443 -servername makewell.com.br`
 - **Cabeçalhos (painel da Cloudflare, 14/11/2026):** regra "Cabeçalhos de segurança" (Regras → Modificação do cabeçalho de resposta)
   nas duas zonas, com `X-Frame-Options: SAMEORIGIN` e `Referrer-Policy: strict-origin-when-cross-origin`. **No makewell.agency a regra
   filtra Nome do host = `makewell.agency`**: sem o filtro, ela pegaria chat.makewell.agency e quebraria a janela anti-robô (iframe).
