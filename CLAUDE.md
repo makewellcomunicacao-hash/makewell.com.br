@@ -1,6 +1,7 @@
 # CLAUDE.md — Makewell Comunicação
 
-Instruções e contexto para o assistente Claude Code neste projeto.
+Instruções e contexto para os assistentes de IA neste projeto (Claude Code, Codex e outros). O `AGENTS.md` é um atalho
+para este arquivo: edite só o `CLAUDE.md`.
 
 ## Sobre o Projeto
 
