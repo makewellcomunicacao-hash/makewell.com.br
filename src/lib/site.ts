@@ -38,7 +38,7 @@ export const UI: Record<Lang, {
 }> = {
   br: {
     htmlLang: 'pt-BR', code: 'BR', nav: ['Sobre', 'Serviços', 'Framework', 'Método', 'Cases'], navAria: 'Menu principal',
-    logoAria: 'Makewell Comunicação — página inicial', logoAlt: 'Makewell Comunicação',
+    logoAria: 'Makewell Comunicação — página inicial', logoAlt: 'Makewell Marketing Inteligente',
     cta: 'Agendar diagnóstico', ctaAria: 'Agendar diagnóstico gratuito',
     ctaHref: 'https://wa.me/5582999103246?text=Ol%C3%A1!%20Quero%20agendar%20um%20diagn%C3%B3stico%20gratuito%20com%20a%20Makewell.',
     langTrigger: 'Mudar idioma', langMenu: 'Selecionar idioma', menuOpen: 'Abrir menu', menuClose: 'Fechar menu', mobileMenu: 'Menu mobile', videoKicker: 'Vídeo institucional · 40s', videoTitle: 'Conheça a Makewell em 40 segundos', videoCta: 'Assistir apresentação',
