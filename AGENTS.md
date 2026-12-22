@@ -44,6 +44,9 @@ node scripts/verify.mjs          # tem que terminar em "OK: nada se perdeu"
 - **Google Tag Manager:** GTM-NFGD8X8
 - **Meta Pixel:** ID `2571294026447618` — eventos `Lead` nos botões de CTA
 - **Schema.org JSON-LD:** MarketingAgency
+- **Nome do site x nome da empresa (22/12/2026):** no makewell.com.br o nome do site para o Google (`og:site_name`, `WebSite.name`,
+  `manifest.json`) é "Makewell Marketing Inteligente"; o nome da empresa (Organization/MarketingAgency, rodapé, logotipo) segue
+  "Makewell Comunicação". `og:site_name` e `WebSite.name` têm de ser iguais entre si em todas as páginas, senão o Google escolhe o que aparece mais. O .agency não mudou
 
 ## Decisões de Design
 

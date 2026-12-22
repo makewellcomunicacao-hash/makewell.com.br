@@ -567,6 +567,14 @@
   [
    "<meta property=\"og:image:alt\" content=\"Cases Makewell | ROI Real em Cases Reais\">",
    "<meta property=\"og:image:alt\" content=\"Cases Makewell: ROI real em saúde e jurídico\">"
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\":\"WebSite\",\"name\":\"Makewell Comunicação\"",
+   "\"@type\":\"WebSite\",\"name\":\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/cases/casa-hunter-casa-dos-raros/index.html": [
@@ -581,6 +589,10 @@
   [
    "\"dateModified\": \"2026-04-23\"",
    "\"dateModified\": \"2026-11-15\""
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/como-criamos/index.html": [
@@ -599,6 +611,10 @@
   [
    "\"dateModified\": \"2026-04-23\"",
    "\"dateModified\": \"2026-11-15\""
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/framework/index.html": [
@@ -625,6 +641,10 @@
   [
    "\"dateModified\": \"2026-04-23\"",
    "\"dateModified\": \"2026-11-15\""
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/index.html": [
@@ -663,6 +683,18 @@
   [
    "\"@type\": \"MarketingAgency\",\n  \"@id\": \"https://makewell.com.br/#org\",\n  \"logo\": \"https://makewell.com.br/icons/logo-icon.png\",\n  \"image\": \"https://makewell.com.br/images/og-home-pt.jpg\",\n  \"name\": \"Makewell | Marketing Inteligente\",",
    "\"@type\": \"MarketingAgency\",\n  \"@id\": \"https://makewell.com.br/#org\",\n  \"logo\": \"https://makewell.com.br/icons/logo-icon.png\",\n  \"image\": \"https://makewell.com.br/images/og-home-pt.jpg\",\n  \"name\": \"Makewell Comunicação\",\n  \"alternateName\": \"Makewell | Marketing Inteligente\","
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\": \"WebSite\",\n  \"name\": \"Makewell | Marketing Inteligente\",\n  \"url\": \"https://makewell.com.br/\",\n  \"publisher\"",
+   "\"@type\": \"WebSite\",\n  \"name\": \"Makewell Marketing Inteligente\",\n  \"alternateName\": [\"Makewell Comunicação\", \"Makewell\"],\n  \"url\": \"https://makewell.com.br/\",\n  \"publisher\""
+  ],
+  [
+   "\"name\": \"Makewell Comunicação\",\n  \"alternateName\": \"Makewell | Marketing Inteligente\"",
+   "\"name\": \"Makewell Comunicação\",\n  \"alternateName\": \"Makewell Marketing Inteligente\""
   ]
  ],
  "br/metodo/index.html": [
@@ -693,6 +725,10 @@
   [
    "\"dateModified\": \"2026-04-23\"",
    "\"dateModified\": \"2026-11-15\""
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/politica-de-privacidade/index.html": [
@@ -703,6 +739,14 @@
   [
    "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://makewell.com.br/politica-de-privacidade/\">",
    "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://makewell.agency/en/privacy-policy/\">"
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Comunicação\"",
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Marketing Inteligente\""
   ]
  ],
  "br/servicos/index.html": [
@@ -725,6 +769,14 @@
   [
    "<title>Serviços | Branding, Tráfego e Vendas | Makewell</title>",
    "<title>Serviços de Marketing Digital e Tráfego Pago | Makewell</title>"
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\":\"WebSite\",\"name\":\"Makewell Comunicação\"",
+   "\"@type\":\"WebSite\",\"name\":\"Makewell Marketing Inteligente\""
   ]
  ],
  "br/sobre/index.html": [
@@ -747,6 +799,14 @@
   [
    "<title>Sobre a Makewell | Comunicação Estratégica</title>",
    "<title>Sobre a Makewell | Agência de Marketing em Maceió e SP</title>"
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Comunicação\"",
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Marketing Inteligente\""
   ]
  ],
  "br/termos-de-uso/index.html": [
@@ -761,6 +821,14 @@
   [
    "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://makewell.com.br/termos-de-uso/\">",
    "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://makewell.agency/en/terms-of-use/\">"
+  ],
+  [
+   "og:site_name\" content=\"Makewell Comunicação\"",
+   "og:site_name\" content=\"Makewell Marketing Inteligente\""
+  ],
+  [
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Comunicação\"",
+   "\"@type\": \"WebSite\",\n    \"name\": \"Makewell Marketing Inteligente\""
   ]
  ]
 }
