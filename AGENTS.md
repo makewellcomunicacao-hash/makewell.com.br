@@ -10,6 +10,10 @@ Site institucional da **Makewell Comunicação** — agência de marketing digit
 - **Deploy:** push na `main` → GitHub Actions (`.github/workflows/deploy.yml`): `dist/br` vai para o GitHub Pages
   deste repositório e `dist/agency` é enviado à `main` do repositório `makewell-agency` (deploy key `AGENCY_DEPLOY_KEY`)
 - **Sem dependências externas no site** (exceto GTM e Meta Pixel, só após consentimento LGPD/GDPR)
+- **Raiz do makewell.agency (22/12/2026):** regra de redirecionamento na Cloudflare, zona makewell.agency, nome `makewell-site: raiz para /en/`
+  (Regras → Regras de redirecionamento): `(http.host eq "makewell.agency" and http.request.uri.path eq "/")` → `https://makewell.agency/en/`, 301,
+  preservando a string de consulta. Só o host exato e o caminho `/`: subdomínios e pastas não são tocados. A casca `public-agency/index.html` segue
+  publicada como reserva (se a regra for desligada, ela volta a encaminhar). No Search Console a raiz aparece como "Página com redirecionamento": é o esperado
 
 ## Estrutura
 - `src/views/<página>.astro` + `src/content/<página>.ts`: layout e textos de cada página nos 4 idiomas

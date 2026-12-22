@@ -97,6 +97,10 @@ Botão flutuante com IA que qualifica o visitante e o encaminha ao WhatsApp do t
   tamanho múltiplo de 48px (`icon-192.png`) ou ser SVG. Trocou o ícone? Atualize a casca também
 - **Checagem depois de mudança estrutural:** no Search Console, Inspeção de URL → "Testar URL publicado" na home de cada domínio. O
   "canônico declarado" tem de ser `https://makewell.com.br/` e `https://makewell.agency/en/`
+- **Raiz do makewell.agency (22/12/2026):** regra de redirecionamento na Cloudflare, zona makewell.agency, nome `makewell-site: raiz para /en/`
+  (Regras → Regras de redirecionamento): `(http.host eq "makewell.agency" and http.request.uri.path eq "/")` → `https://makewell.agency/en/`, 301,
+  preservando a string de consulta. Só o host exato e o caminho `/`: subdomínios e pastas não são tocados. A casca `public-agency/index.html` segue
+  publicada como reserva (se a regra for desligada, ela volta a encaminhar). No Search Console a raiz aparece como "Página com redirecionamento": é o esperado
 - **Subdomínio do chat:** `chat.makewell.agency/robots.txt` bloqueia tudo (não é para busca). A propriedade do .agency no Search Console
   é de domínio e inclui o subdomínio
 - **Relatório "Páginas":** são normais os grupos de redirecionamento (cascas, http/www), robots.txt (spam `?r=` herdado do WordPress
